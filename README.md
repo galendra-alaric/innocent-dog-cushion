@@ -24,3 +24,30 @@ carcasses behind it tell the crime; and the evidence it cannot explain away
 — fluff still flying, clumps stuck on its head and ears, one piece perched
 on its nose — is the punchline. It is sitting in the middle of the fluff
 explosion as if the cushion simply did that on its own.
+
+## Thumbnail and composition check
+
+Judged at gallery-thumbnail size, the frame still reads in under a second.
+The dog owns the vertical centre axis and faces the camera head-on, so the
+face — the part that carries the joke — is the first thing found. Its warm
+golden coat separates cleanly from the grey sofa and the white fluff on
+both sides, keeping the silhouette intact when the image is shrunk; the
+fluff clump on the nose and the pieces stuck to its head stay visible as
+bright accents that say "guilty" without any caption. The living-room
+background (lamp, framed picture, plants) is busier than a studio backdrop,
+but it sits at the edges and behind the sofa line, so it frames the scene
+instead of competing with the subject. The ripped cushions left and right
+balance each other around the dog, and the fluff field across the floor
+leads the eye back to the paws. No crop or re-generation was needed: the
+composition already survives downscaling.
+
+## Output validation
+
+`main.py` refuses to ship a picture the gate would reject. Before copying,
+it checks that `assets/entry.jpg` is non-empty and at most 1 MiB, that it
+is a whole JPEG (SOI magic up front, EOI marker at the tail), and — by
+walking the JPEG marker segments with a small standard-library parser —
+that the Start-Of-Frame (SOF) header declares exactly 1024×1024 pixels.
+Any mismatch aborts with a clear message instead of writing output, so a
+wrong-sized or truncated replacement asset cannot slip through silently.
+On success it prints the byte size and the verified dimensions.
